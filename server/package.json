@@ -1,0 +1,29 @@
+{
+  "name": "sales-inventory-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/index.js",
+    "start": "bun src/index.js",
+    "migrate": "bun scripts/migrate.js",
+    "seed": "bun scripts/seed.js",
+    "setup": "bun scripts/migrate.js && bun scripts/seed.js",
+    "verify:day1": "bun scripts/verify-day1.js",
+    "verify:day2": "bun scripts/verify-day2.js",
+    "test:concurrency": "bun scripts/test-concurrency.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "bcrypt": "^5.1.1",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.2",
+    "node-cron": "^4.6.0",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.13.3"
+  }
+}
