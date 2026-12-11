@@ -12,13 +12,13 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 const { Pool } = pg;
 
 const dataDir = path.resolve(__dirname, '../.data/postgres');
-if (!fs.existsSync(path.dirname(dataDir))) {
-  fs.mkdirSync(path.dirname(dataDir), { recursive: true });
-}
 
 let pgliteInstance = null;
 function getPGlite() {
   if (!pgliteInstance) {
+    if (!fs.existsSync(path.dirname(dataDir))) {
+      fs.mkdirSync(path.dirname(dataDir), { recursive: true });
+    }
     pgliteInstance = new PGlite(dataDir);
   }
   return pgliteInstance;
