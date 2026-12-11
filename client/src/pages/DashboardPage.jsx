@@ -63,7 +63,7 @@ export default function DashboardPage({ user, notify, onNavigate }) {
         labels: items.map((p) => (p.name.length > 22 ? `${p.name.slice(0, 21)}…` : p.name)),
         datasets: [
           {
-            label: 'Revenue ($)',
+            label: 'Revenue (₹)',
             data: items.map((p) => Number(p.total_revenue)),
             backgroundColor: items.map((_, i) => (i === 0 ? '#1E40AF' : '#0EA5E9')),
             borderRadius: 6,
@@ -92,7 +92,7 @@ export default function DashboardPage({ user, notify, onNavigate }) {
               color: '#64748B',
               font: { family: 'Inter, system-ui, sans-serif', size: 11 },
               callback(value) {
-                return `$${Number(value).toLocaleString()}`;
+                return `₹${Number(value).toLocaleString('en-IN')}`;
               },
             },
           },

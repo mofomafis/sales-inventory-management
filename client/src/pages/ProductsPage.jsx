@@ -352,8 +352,8 @@ export default function ProductsPage({ user, notify }) {
                             <span className="badge badge-neutral">{p.category}</span>
                           </td>
                           <td style={{ color: 'var(--muted)' }}>{p.supplier_name || '—'}</td>
-                          <td className="num">${Number(p.price).toFixed(2)}</td>
-                          {isAdmin && <td className="num" style={{ color: 'var(--muted)' }}>${Number(p.cost).toFixed(2)}</td>}
+                          <td className="num">₹{Number(p.price).toFixed(2)}</td>
+                          {isAdmin && <td className="num" style={{ color: 'var(--muted)' }}>₹{Number(p.cost).toFixed(2)}</td>}
                           <td className="num" style={{ fontWeight: 600 }}>
                             {p.stock}{' '}
                             <span style={{ fontWeight: 400, color: 'var(--muted)', fontSize: 11 }}>
@@ -541,7 +541,7 @@ export default function ProductsPage({ user, notify }) {
 
               <div className="grid-2">
                 <div className="field">
-                  <label>Selling Price ($) *</label>
+                  <label>Selling Price (₹) *</label>
                   <input
                     className="input"
                     type="number"
@@ -556,7 +556,7 @@ export default function ProductsPage({ user, notify }) {
                 </div>
                 {isAdmin && (
                   <div className="field">
-                    <label>Unit Cost ($) *</label>
+                    <label>Unit Cost (₹) *</label>
                     <input
                       className="input"
                       type="number"

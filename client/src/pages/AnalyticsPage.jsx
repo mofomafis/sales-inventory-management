@@ -150,7 +150,7 @@ export default function AnalyticsPage({ user, notify }) {
         labels: items.map((p) => (p.name.length > 24 ? `${p.name.slice(0, 23)}…` : p.name)),
         datasets: [
           {
-            label: 'Revenue ($)',
+            label: 'Revenue (₹)',
             data: items.map((p) => Number(p.total_revenue)),
             backgroundColor: items.map((_, i) => (i < 3 ? '#1E40AF' : '#0EA5E9')),
             borderRadius: 6,
@@ -179,7 +179,7 @@ export default function AnalyticsPage({ user, notify }) {
               color: '#64748B',
               font: { family: 'Inter, system-ui, sans-serif', size: 11 },
               callback(value) {
-                return `$${Number(value).toLocaleString()}`;
+                return `₹${Number(value).toLocaleString('en-IN')}`;
               },
             },
           },

@@ -1,8 +1,8 @@
 export function formatCurrency(value) {
   const num = Number(value || 0);
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('en-IN', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'INR',
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(num);
@@ -134,7 +134,7 @@ export function buildSalesTrendConfig(trendData = [], forecastData = [], range =
             color: '#64748B',
             font: { family: 'Inter, system-ui, sans-serif', size: 11 },
             callback(value) {
-              return `$${Number(value).toLocaleString()}`;
+              return `₹${Number(value).toLocaleString('en-IN')}`;
             },
           },
         },

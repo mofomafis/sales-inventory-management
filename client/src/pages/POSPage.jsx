@@ -233,7 +233,7 @@ export default function POSPage({ user, notify, onNavigate }) {
               </div>
               <div style={{ fontSize: 13, color: '#047857' }}>
                 Customer: <strong>{completedInvoice.customer_name}</strong> • Grand Total:{' '}
-                <strong>${Number(completedInvoice.grand_total || 0).toFixed(2)}</strong>
+                <strong>₹{Number(completedInvoice.grand_total || 0).toFixed(2)}</strong>
               </div>
             </div>
           </div>
@@ -421,7 +421,7 @@ export default function POSPage({ user, notify, onNavigate }) {
                       }}
                     >
                       <div className="pos-product-price">
-                        ${Number(prod.price || 0).toFixed(2)}
+                        ₹{Number(prod.price || 0).toFixed(2)}
                       </div>
                       <button
                         type="button"
@@ -524,8 +524,8 @@ export default function POSPage({ user, notify, onNavigate }) {
                         {item.product.name}
                       </div>
                       <div className="pos-cart-item-price">
-                        ${Number(item.product.price).toFixed(2)} × {item.qty} ={' '}
-                        <strong>${itemTotal.toFixed(2)}</strong>
+                        ₹{Number(item.product.price).toFixed(2)} × {item.qty} ={' '}
+                        <strong>₹{itemTotal.toFixed(2)}</strong>
                       </div>
                     </div>
 
@@ -569,7 +569,7 @@ export default function POSPage({ user, notify, onNavigate }) {
             {/* Subtotal */}
             <div className="pos-summary-row">
               <span>Subtotal</span>
-              <span className="mono">${subtotal.toFixed(2)}</span>
+              <span className="mono">₹{subtotal.toFixed(2)}</span>
             </div>
 
             {/* Discount Row */}
@@ -590,7 +590,7 @@ export default function POSPage({ user, notify, onNavigate }) {
                   onChange={(e) => setDiscountType(e.target.value)}
                 >
                   <option value="percent">% Off</option>
-                  <option value="fixed">$ Fixed</option>
+                  <option value="fixed">₹ Fixed</option>
                 </select>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -605,7 +605,7 @@ export default function POSPage({ user, notify, onNavigate }) {
                   onChange={(e) => setDiscountValue(e.target.value)}
                 />
                 <span className="mono" style={{ fontSize: 12, color: '#C2410C', minWidth: 50, textAlign: 'right' }}>
-                  -${discountAmount.toFixed(2)}
+                  -₹{discountAmount.toFixed(2)}
                 </span>
               </div>
             </div>
@@ -634,7 +634,7 @@ export default function POSPage({ user, notify, onNavigate }) {
                 </select>
               </div>
               <span className="mono" style={{ fontSize: 13 }}>
-                +${taxAmount.toFixed(2)}
+                +₹{taxAmount.toFixed(2)}
               </span>
             </div>
 
@@ -642,7 +642,7 @@ export default function POSPage({ user, notify, onNavigate }) {
             <div className="pos-summary-row total">
               <span>Grand Total</span>
               <span className="mono" style={{ color: 'var(--primary)', fontSize: 22 }}>
-                ${grandTotal.toFixed(2)}
+                ₹{grandTotal.toFixed(2)}
               </span>
             </div>
 

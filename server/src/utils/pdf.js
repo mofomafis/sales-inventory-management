@@ -5,7 +5,7 @@ import PDFDocument from 'pdfkit';
  */
 function formatCurrency(val) {
   const num = typeof val === 'number' ? val : parseFloat(val || '0');
-  return `$${num.toFixed(2)}`;
+  return `Rs. ${num.toFixed(2)}`;
 }
 
 /**

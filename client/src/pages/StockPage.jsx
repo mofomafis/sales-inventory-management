@@ -185,7 +185,7 @@ export default function StockPage({ user, notify }) {
 
             <div className="grid-2">
               <div className="field">
-                <label>Unit Purchase Cost ($) *</label>
+                <label>Unit Purchase Cost (₹) *</label>
                 <input
                   className="input"
                   type="number"
@@ -440,7 +440,7 @@ export default function StockPage({ user, notify }) {
                     <td className="num" style={{ fontWeight: 600 }}>
                       {b.remaining_qty} / {b.qty}
                     </td>
-                    {isAdmin && <td className="num">${Number(b.cost).toFixed(2)}</td>}
+                    {isAdmin && <td className="num">₹{Number(b.cost).toFixed(2)}</td>}
                     <td>
                       {b.expiry_date ? (
                         <span className="badge badge-accent">{String(b.expiry_date).slice(0, 10)}</span>

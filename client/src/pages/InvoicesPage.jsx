@@ -345,17 +345,17 @@ export default function InvoicesPage({ user, notify, onNavigate }) {
 
                         {/* Subtotal */}
                         <td className="num mono">
-                          ${Number(inv.subtotal || 0).toFixed(2)}
+                          ₹{Number(inv.subtotal || 0).toFixed(2)}
                         </td>
 
                         {/* Tax */}
                         <td className="num mono">
-                          ${Number(inv.tax || 0).toFixed(2)}
+                          ₹{Number(inv.tax || 0).toFixed(2)}
                         </td>
 
                         {/* Grand Total */}
                         <td className="num mono" style={{ fontWeight: 700, color: 'var(--text)' }}>
-                          ${Number(inv.grand_total || 0).toFixed(2)}
+                          ₹{Number(inv.grand_total || 0).toFixed(2)}
                         </td>
 
                         {/* Status */}
@@ -476,12 +476,12 @@ export default function InvoicesPage({ user, notify, onNavigate }) {
               </div>
               <div>
                 <span style={{ color: 'var(--muted)' }}>Subtotal:</span>{' '}
-                <span className="mono">${Number(refundModal.subtotal || 0).toFixed(2)}</span>
+                <span className="mono">₹{Number(refundModal.subtotal || 0).toFixed(2)}</span>
               </div>
               <div>
                 <span style={{ color: 'var(--muted)' }}>Refund Amount:</span>{' '}
                 <strong className="mono" style={{ color: '#DC2626' }}>
-                  ${Number(refundModal.grand_total || 0).toFixed(2)}
+                  ₹{Number(refundModal.grand_total || 0).toFixed(2)}
                 </strong>
               </div>
             </div>
@@ -567,8 +567,8 @@ export default function InvoicesPage({ user, notify, onNavigate }) {
                             {it.sku && <div className="pos-product-sku">{it.sku}</div>}
                           </td>
                           <td className="num">{it.qty}</td>
-                          <td className="num mono">${Number(it.unit_price).toFixed(2)}</td>
-                          <td className="num mono">${Number(it.total).toFixed(2)}</td>
+                          <td className="num mono">₹{Number(it.unit_price).toFixed(2)}</td>
+                          <td className="num mono">₹{Number(it.total).toFixed(2)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -588,17 +588,17 @@ export default function InvoicesPage({ user, notify, onNavigate }) {
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <span style={{ color: 'var(--muted)' }}>Subtotal:</span>
-                    <span className="mono">${Number(detailsModal.invoice.subtotal || 0).toFixed(2)}</span>
+                    <span className="mono">₹{Number(detailsModal.invoice.subtotal || 0).toFixed(2)}</span>
                   </div>
                   {Number(detailsModal.invoice.discount || 0) > 0 && (
                     <div style={{ display: 'flex', justifyContent: 'space-between', color: '#C2410C' }}>
                       <span>Discount:</span>
-                      <span className="mono">-${Number(detailsModal.invoice.discount).toFixed(2)}</span>
+                      <span className="mono">-₹{Number(detailsModal.invoice.discount).toFixed(2)}</span>
                     </div>
                   )}
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <span style={{ color: 'var(--muted)' }}>Tax:</span>
-                    <span className="mono">+${Number(detailsModal.invoice.tax || 0).toFixed(2)}</span>
+                    <span className="mono">+₹{Number(detailsModal.invoice.tax || 0).toFixed(2)}</span>
                   </div>
                   <div
                     style={{
@@ -613,7 +613,7 @@ export default function InvoicesPage({ user, notify, onNavigate }) {
                   >
                     <span>Grand Total:</span>
                     <span className="mono" style={{ color: 'var(--primary)' }}>
-                      ${Number(detailsModal.invoice.grand_total || 0).toFixed(2)}
+                      ₹{Number(detailsModal.invoice.grand_total || 0).toFixed(2)}
                     </span>
                   </div>
                 </div>
